@@ -1,4 +1,5 @@
 local ADDON_NAME, _ = ...
+local ADDON_MSG = "|cffB0C4DE["..ADDON_NAME.."]|r"
 
 BetterRollsDB = BetterRollsDB or { winnerRoll = 69, position = {} }
 
@@ -152,7 +153,7 @@ function RollsFrameMixin:AnnounceRoll(message)
         SendChatMessage(message, "RAID")
     end
 
-    print("|cffB0C4DE["..ADDON_NAME.."]|r "..message)
+    print(ADDON_MSG.." "..message)
 end
 
 function RollsFrameMixin:OnEvent(event, message)
@@ -192,26 +193,26 @@ SlashCmdList["BetterRolls"] = function(arg)
         RollsFrame:Hide()
     elseif msg == "clear" then
         RollsFrame:Clear()
-        print("|cffB0C4DE["..ADDON_NAME.."]|r List cleared and frame hidden")
+        print(ADDON_MSG.." List cleared and frame hidden")
     elseif msg == "reset" then
         BetterRollsDB.position = {}
         RollsFrame:ClearAllPoints()
         RollsFrame:SetPoint("CENTER")
-        print("|cffB0C4DE["..ADDON_NAME.."]|r Position reset to center")
+        print(ADDON_MSG.." Position reset to center")
     elseif msg:match("^set%s+%d+$") then
         local value = tonumber(msg:match("^set%s+(%d+)$"))
         if value and value >= 1 and value <= 100 then
             BetterRollsDB.winnerRoll = value
             RollsFrame.title:SetText("Nice! ("..BetterRollsDB.winnerRoll..")")
-            print("|cffB0C4DE["..ADDON_NAME.."]|r Winner roll set to "..value)
+            print(ADDON_MSG.." Winner roll set to "..value)
         else
-            print("|cffB0C4DE["..ADDON_NAME.."]|r Invalid value. Must be 1-100.")
+            print(ADDON_MSG.." Invalid value. Must be 1-100.")
         end
     elseif msg == "test" then
         RollsFrame.testMode = not RollsFrame.testMode
-        print("|cffB0C4DE["..ADDON_NAME.."]|r Test mode "..(RollsFrame.testMode and "enabled" or "disabled"))
+        print(ADDON_MSG.." Test mode "..(RollsFrame.testMode and "enabled" or "disabled"))
     else
-        print("|cffB0C4DE["..ADDON_NAME.."]|r Commands:")
+        print(ADDON_MSG.." Commands:")
         print("  /brolls show - Show the tracker frame")
         print("  /brolls hide - Hide the tracker frame")
         print("  /brolls clear - Clear the roll list and hide frame")
